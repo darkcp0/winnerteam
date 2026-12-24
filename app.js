@@ -1,387 +1,483 @@
-/* WinerTeam — data-driven site.
-   Content lives in medicines.json (one record per medicine or treatment card)
-   and sections.json (free text + image blocks). Adding content = adding a record. */
+/* WinerTeam — data-driven catalogue.
+   Content lives in three JSON files:
+     conditions.json  one record per treatment group (his text, its cards, its products)
+     products.json    one record per product (name, price, image)
+     categories.json  the row titles on the home page
+   Adding anything = adding a record. No code changes. */
 (function () {
   'use strict';
 
-  var DATA = { medicines: [], sections: [], synonyms: {} };
-  var state = { q: '', family: 'all' };
+  var D = { conditions: [], products: [], categories: [], i18n: {} };
+  var LANG = 'ar';
+  var LANGS = ['ar', 'darija', 'fr', 'en'];
+  var RTL = { ar: true, darija: true, fr: false, en: false };
 
-  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
   }
+  function t(v) {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    return v[LANG] || v.ar || v.en || v.fr || '';
+  }
+  function tr(key) {
+    var pack = D.i18n[LANG] || D.i18n.ar || {};
+    return pack[key] != null ? pack[key] : (D.i18n.ar && D.i18n.ar[key]) || key;
+  }
 
-  /* ---------- normalisation ---------- */
-  var AR_MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  /* ---------- normalising + matching (Arabic, Darija, French, English) ---------- */
+  var MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
   function norm(s) {
     if (!s) return '';
-    s = String(s).toLowerCase().replace(AR_MARKS, '');
+    s = String(s).toLowerCase().replace(MARKS, '');
     s = s.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
          .replace(/\u0649/g, '\u064A')
          .replace(/\u0629/g, '\u0647')
          .replace(/\u0624/g, '\u0648')
-         .replace(/\u0626/g, '\u064A');
+         .replace(/\u0626/g, '\u064A')
+         .replace(/\u06A4/g, '\u0641')   /* ڤ -> ف */
+         .replace(/\u067E/g, '\u0628');  /* پ -> ب */
+    s = s.replace(/[\u0300-\u036f]/g, '');
     s = s.replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
     return s;
   }
-  function normLatin(s) {
-    if (!s) return '';
-    return String(s).toLowerCase().normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
-  }
 
-  /* ---------- index ---------- */
-  function buildIndex(list) {
-    return list.map(function (m) {
-      var treats = (m.treats || []).map(norm);
-      var tags = (m.tags || []).map(norm);
-      var body = norm([m.summary, m.details, (m.tags || []).join(' '), m.kind].join(' '));
-      return Object.assign({}, m, {
-        _i: {
-          title: norm(m.title || m.name || ''),
-          titleL: normLatin(m.title_latin || m.name_latin || ''),
-          subtitle: norm(m.subtitle || m.substance || ''),
-          subtitleL: normLatin(m.substance_latin || ''),
-          treats: treats,
-          tags: tags,
-          body: body
-        }
-      });
-    });
-  }
-
-  function scoreField(val, tok, weight, exact) {
-    if (!val) return 0;
-    if (val === tok) return exact;
-    if (val.indexOf(tok) === 0) return weight * 0.86;
-    if (val.indexOf(' ' + tok) !== -1) return weight * 0.8;
-    if (val.indexOf(tok) !== -1) return weight * 0.68;
-    return 0;
-  }
-
-  function itemScore(item, tok) {
-    var i = item._i, best = 0;
-    best = Math.max(best, scoreField(i.title, tok, 120, 150));
-    best = Math.max(best, scoreField(i.titleL, tok, 115, 145));
-    best = Math.max(best, scoreField(i.subtitle, tok, 80, 95));
-    best = Math.max(best, scoreField(i.subtitleL, tok, 80, 95));
-    i.treats.forEach(function (t) { best = Math.max(best, scoreField(t, tok, 90, 110)); });
-    i.tags.forEach(function (t) { best = Math.max(best, scoreField(t, tok, 45, 55)); });
-    if (i.body.indexOf(tok) !== -1) best = Math.max(best, 26);
-    return best;
-  }
-
-  function expand(tok) {
-    var out = [tok];
-    var syn = DATA.synonyms[tok];
-    if (Array.isArray(syn)) syn.forEach(function (s) { var n = norm(s); if (n && out.indexOf(n) === -1) out.push(n); });
+  function allText(v) {
+    if (v == null) return [];
+    if (typeof v === 'string') return [v];
+    if (Array.isArray(v)) return v;
+    var out = [];
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) out = out.concat(allText(v[k]));
     return out;
   }
 
-  function search(query) {
-    var q = norm(query);
-    var tokens = q.split(' ').filter(Boolean);
-    if (!tokens.length) return [];
-    var scored = [];
-    DATA.medicines.forEach(function (item) {
-      var total = 0, ok = true;
-      for (var k = 0; k < tokens.length; k++) {
-        var cands = expand(tokens[k]), best = 0;
-        for (var c = 0; c < cands.length; c++) best = Math.max(best, itemScore(item, cands[c]));
-        if (best === 0) { ok = false; break; }
-        total += best;
-      }
-      if (!ok) return;
-      if (item._i.title.indexOf(q) !== -1 || item._i.titleL.indexOf(normLatin(query)) !== -1) total += 40;
-      scored.push({ item: item, score: total });
+  function buildIndex() {
+    D.conditions.forEach(function (c) {
+      var bag = [];
+      bag = bag.concat(allText(c.title), allText(c.keywords), allText(c.category));
+      (c.products || []).forEach(function (pid) {
+        var p = productById(pid);
+        if (p) bag = bag.concat(allText(p.name), allText(p.keywords));
+      });
+      c._bag = bag.map(norm);
+      c._title = allText(c.title).map(norm);
     });
-    scored.sort(function (a, b) { return b.score - a.score; });
-    return scored.map(function (s) { return s.item; });
+    D.products.forEach(function (p) {
+      p._name = allText(p.name).map(norm);
+      p._bag = allText(p.name).concat(allText(p.keywords)).map(norm);
+    });
   }
 
-  function levenshtein(a, b) {
-    var m = a.length, n = b.length, i, j, prev = [], cur = [];
-    if (!m) return n; if (!n) return m;
-    for (j = 0; j <= n; j++) prev[j] = j;
-    for (i = 1; i <= m; i++) {
-      cur[0] = i;
-      for (j = 1; j <= n; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
-      }
-      prev = cur.slice();
+  function hit(str, tok) {
+    if (!str) return 0;
+    if (str === tok) return 1;
+    if (str.indexOf(tok) === 0) return .85;
+    if (str.indexOf(' ' + tok) !== -1) return .75;
+    if (str.indexOf(tok) !== -1) return .6;
+    return 0;
+  }
+
+  function scoreCondition(c, tokens) {
+    var total = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i], best = 0;
+      c._title.forEach(function (v) { best = Math.max(best, hit(v, tok) * 120); });
+      c._bag.forEach(function (v) { best = Math.max(best, hit(v, tok) * 70); });
+      if (!best) return 0;
+      total += best;
     }
-    return prev[n];
+    return total;
+  }
+  function scoreProduct(p, tokens) {
+    var total = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i], best = 0;
+      p._name.forEach(function (v) { best = Math.max(best, hit(v, tok) * 110); });
+      p._bag.forEach(function (v) { best = Math.max(best, hit(v, tok) * 60); });
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
   }
 
-  /* ---------- rendering ---------- */
-  function initials(title) {
-    var t = (title || '').replace(/^(علاج|دوا|دواء)\s+/, '').trim();
-    return t.slice(0, 2) || 'WT';
+  function search(query) {
+    var tokens = norm(query).split(' ').filter(Boolean);
+    if (!tokens.length) return { conditions: [], products: [] };
+    var conds = D.conditions.map(function (c) { return { c: c, s: scoreCondition(c, tokens) }; })
+      .filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    var prods = D.products.map(function (p) { return { p: p, s: scoreProduct(p, tokens) }; })
+      .filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    return { conditions: conds.map(function (x) { return x.c; }), products: prods.map(function (x) { return x.p; }) };
   }
 
-  function mediaNode(item, cls) {
-    var wrap = el('div', cls);
-    if (item.image) {
+  /* ---------- lookups ---------- */
+  function productById(id) {
+    for (var i = 0; i < D.products.length; i++) if (D.products[i].id === id) return D.products[i];
+    return null;
+  }
+  function conditionById(id) {
+    for (var i = 0; i < D.conditions.length; i++) if (D.conditions[i].id === id) return D.conditions[i];
+    return null;
+  }
+  function conditionsUsing(productId) {
+    return D.conditions.filter(function (c) { return (c.products || []).indexOf(productId) !== -1; });
+  }
+  function categoryById(id) {
+    for (var i = 0; i < D.categories.length; i++) if (D.categories[i].id === id) return D.categories[i];
+    return null;
+  }
+
+  /* ---------- pieces ---------- */
+  function art(src, alt) {
+    var box = el('div', 'wt-tile-art');
+    if (src) {
       var img = document.createElement('img');
-      img.src = item.image;
-      img.alt = item.title || '';
-      img.loading = 'lazy';
-      img.onerror = function () { img.remove(); wrap.appendChild(fallbackNode(item)); };
-      wrap.appendChild(img);
-    } else {
-      wrap.appendChild(fallbackNode(item));
+      img.src = src; img.alt = alt || ''; img.loading = 'lazy';
+      box.appendChild(img);
     }
-    return wrap;
-  }
-  function fallbackNode(item) {
-    var f = el('div', 'wt-card-fallback');
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 64 64');
-    svg.setAttribute('width', '56'); svg.setAttribute('height', '56');
-    svg.innerHTML = '<rect x="14" y="24" width="36" height="16" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="3"/><path d="M32 24v16" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="3"/>';
-    f.appendChild(svg);
-    return f;
+    return box;
   }
 
-  function card(item) {
-    var a = el('a', 'wt-card');
-    a.href = '#/item/' + encodeURIComponent(item.id);
-    a.appendChild(mediaNode(item, 'wt-card-media'));
-    var body = el('div', 'wt-card-body');
-    body.appendChild(el('h3', 'wt-card-name', item.title || item.name || ''));
-    if (item.title_latin || item.substance_latin) {
-      body.appendChild(el('p', 'wt-card-latin', item.title_latin || item.substance_latin));
-    }
-    var treats = (item.treats || []).slice(0, 3);
-    if (treats.length) {
-      var tags = el('div', 'wt-card-tags');
-      treats.forEach(function (t) { tags.appendChild(el('span', 'wt-tag', t)); });
-      if ((item.treats || []).length > 3) tags.appendChild(el('span', 'wt-tag', '+' + (item.treats.length - 3)));
-      body.appendChild(tags);
-    }
+  function conditionTile(c, badge) {
+    var a = el('a', 'wt-tile');
+    a.href = '#/c/' + encodeURIComponent(c.id);
+    var box = art(coverOf(c), t(c.title));
+    if (badge) box.appendChild(el('span', 'wt-tile-badge', badge));
+    a.appendChild(box);
+    var body = el('div', 'wt-tile-body');
+    body.appendChild(el('p', 'wt-tile-title', t(c.title)));
+    var meta = [];
+    if (c.days) meta.push(c.days + ' ' + tr('days'));
+    if ((c.products || []).length) meta.push((c.products || []).length + ' ' + tr('products_word'));
+    if (meta.length) body.appendChild(el('p', 'wt-tile-meta', meta.join(' · ')));
     a.appendChild(body);
     return a;
   }
 
-  function renderFilters() {
-    var box = $('#wt-filters');
-    box.textContent = '';
-    var families = [];
-    DATA.medicines.forEach(function (m) {
-      if (m.family && families.indexOf(m.family) === -1) families.push(m.family);
-    });
-    if (!families.length) return;
-    var all = el('button', 'wt-chip' + (state.family === 'all' ? ' is-active' : ''), 'الكل');
-    all.type = 'button';
-    all.addEventListener('click', function () { state.family = 'all'; renderFilters(); renderResults(); });
-    box.appendChild(all);
-    families.forEach(function (f) {
-      var b = el('button', 'wt-chip' + (state.family === f ? ' is-active' : ''), f);
-      b.type = 'button';
-      b.addEventListener('click', function () { state.family = f; renderFilters(); renderResults(); });
-      box.appendChild(b);
-    });
+  function productTile(p) {
+    var a = el('a', 'wt-tile');
+    a.href = '#/p/' + encodeURIComponent(p.id);
+    a.appendChild(art(p.image, t(p.name)));
+    var body = el('div', 'wt-tile-body');
+    body.appendChild(el('p', 'wt-tile-title', t(p.name)));
+    body.appendChild(el('p', 'wt-tile-price', p.price + ' ' + (p.currency || 'DH')));
+    a.appendChild(body);
+    return a;
   }
 
-  function renderResults() {
-    var grid = $('#wt-grid'), empty = $('#wt-empty'), count = $('#wt-results-count'), title = $('#wt-results-title');
-    grid.textContent = '';
-    var list = state.q ? search(state.q) : DATA.medicines.slice();
-    if (state.family !== 'all') {
-      list = list.filter(function (m) { return m.family === state.family; });
+  function coverOf(c) {
+    if (c.cover) return c.cover;
+    if (c.cards && c.cards.length) return 'images/' + c.cards[0];
+    return '';
+  }
+
+  function rail(items) {
+    var r = el('div', 'wt-rail');
+    items.forEach(function (n) { r.appendChild(n); });
+    return r;
+  }
+
+  function row(title, nodes, moreHref, moreLabel) {
+    if (!nodes.length) return null;
+    var sec = el('section', 'wt-row wt-wrap');
+    var head = el('div', 'wt-row-head');
+    head.appendChild(el('h2', null, title));
+    if (moreHref) {
+      var a = el('a', null, moreLabel || tr('see_all'));
+      a.href = moreHref;
+      head.appendChild(a);
     }
-    title.textContent = state.q ? 'نتائج البحث' : 'الأدوية';
-    count.textContent = list.length ? (list.length + ' نتيجة') : '';
-    empty.hidden = list.length > 0;
-    if (!list.length) {
-      var hint = $('#wt-empty-hint');
-      var near = suggest(state.q);
-      hint.textContent = near.length
-        ? 'قريب من: ' + near.join('، ')
-        : 'جرب كلمة أخرى، ولا ابحث باسم المرض: صداع، حساسية، نحافة…';
+    sec.appendChild(head);
+    sec.appendChild(rail(nodes));
+    return sec;
+  }
+
+  /* ---------- views ---------- */
+  function renderHero(host) {
+    var feat = D.conditions.filter(function (c) { return coverOf(c); })[0] ||
+               D.conditions[0] || null;
+    var art0 = coverOf(feat) || (D.products[0] && D.products[0].image) || '';
+    var hero = el('section', 'wt-hero');
+    var artBox = el('div', 'wt-hero-art');
+    if (art0) {
+      var img = document.createElement('img');
+      img.src = art0; img.alt = ''; artBox.appendChild(img);
     }
-    list.forEach(function (item) { grid.appendChild(card(item)); });
-  }
-
-  function suggest(q) {
-    var n = norm(q);
-    if (!n) return [];
-    return DATA.medicines
-      .map(function (m) { return { t: m.title || m.name, d: levenshtein(n, m._i.title) }; })
-      .filter(function (x) { return x.d <= Math.max(2, Math.round(n.length / 3)); })
-      .sort(function (a, b) { return a.d - b.d; })
-      .slice(0, 3)
-      .map(function (x) { return x.t; });
-  }
-
-  function renderQuick() {
-    var box = $('#wt-quick');
-    box.textContent = '';
-    var terms = DATA.quick_terms && DATA.quick_terms.length ? DATA.quick_terms
-      : ['صداع', 'حمى', 'حساسية', 'ألم الأسنان', 'نحافة'];
-    terms.forEach(function (t) {
-      var b = el('button', 'wt-chip', t);
-      b.type = 'button';
-      b.addEventListener('click', function () {
-        $('#wt-q').value = t;
-        state.q = t;
-        state.family = 'all';
-        renderFilters();
-        renderResults();
-        document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      box.appendChild(b);
-    });
-  }
-
-  function renderBlocks() {
-    var box = $('#wt-blocks');
-    box.textContent = '';
-    if (!DATA.sections.length) {
-      var p = el('p', 'wt-muted', 'المحتوى كيتزاد هنا: كل كتابة مع الصورة اللي كتمشي معاها.');
-      box.appendChild(p);
-      return;
+    hero.appendChild(artBox);
+    var body = el('div', 'wt-wrap wt-hero-body');
+    body.appendChild(el('span', 'wt-kicker', tr('hero_kicker')));
+    body.appendChild(el('h1', null, feat ? t(feat.title) : tr('brand_line')));
+    body.appendChild(el('p', null, feat ? tr('hero_sub') : tr('brand_sub')));
+    var actions = el('div', 'wt-hero-actions');
+    if (feat) {
+      var b1 = el('a', 'wt-btn wt-btn-primary', tr('hero_cta'));
+      b1.href = '#/c/' + encodeURIComponent(feat.id);
+      actions.appendChild(b1);
     }
-    DATA.sections.forEach(function (s, idx) {
-      var block = el('article', 'wt-block' + (idx % 2 === 1 ? ' is-flipped' : ''));
-      block.id = 'topic-' + s.id;
-      var media = el('div', 'wt-block-media');
-      if (s.image) {
-        var img = document.createElement('img');
-        img.src = s.image; img.alt = s.image_alt || s.title || ''; img.loading = 'lazy';
-        img.onerror = function () { img.remove(); };
-        media.appendChild(img);
-      }
-      var body = el('div', 'wt-block-body');
-      body.appendChild(el('h3', null, s.title || ''));
-      String(s.text || '').split(/\n{2,}/).forEach(function (para) {
-        if (para.trim()) body.appendChild(el('p', null, para.trim()));
-      });
-      if (s.image) block.appendChild(media);
-      block.appendChild(body);
-      box.appendChild(block);
-    });
+    var b2 = el('a', 'wt-btn wt-btn-ghost', tr('hero_secondary'));
+    b2.href = '#/s/' + encodeURIComponent(LANG === 'fr' ? 'diabète' : LANG === 'en' ? 'diabetes' : 'السكري');
+    actions.appendChild(b2);
+    body.appendChild(actions);
+    hero.appendChild(body);
+    host.appendChild(hero);
   }
 
-  function renderDetail(id) {
-    var item = DATA.medicines.filter(function (m) { return String(m.id) === String(id); })[0];
-    var sec = $('#detail');
-    sec.textContent = '';
-    if (!item) { location.hash = '#/'; return; }
+  function renderHome(host) {
+    renderHero(host);
     var wrap = el('div', 'wt-wrap');
-    var back = el('a', 'wt-back', '→ رجوع للبحث');
+
+    var byCat = {};
+    D.conditions.forEach(function (c) {
+      var k = c.category || 'other';
+      (byCat[k] = byCat[k] || []).push(c);
+    });
+    D.categories.forEach(function (cat) {
+      var list = byCat[cat.id] || [];
+      var r = row(t(cat.title), list.map(function (c) { return conditionTile(c); }));
+      if (r) wrap.appendChild(r);
+    });
+    var rest = D.conditions.filter(function (c) { return !categoryById(c.category); });
+    var rAll = row(tr('row_all'), rest.map(function (c) { return conditionTile(c); }));
+    if (rAll) wrap.appendChild(rAll);
+
+    if (D.products.length) {
+      wrap.appendChild(row(tr('row_products'), D.products.map(productTile), '#/s/' + encodeURIComponent(''), tr('see_all')));
+    }
+    host.appendChild(wrap);
+  }
+
+  function renderCondition(host, id) {
+    var c = conditionById(id);
+    if (!c) { location.hash = '#/'; return; }
+    var wrap = el('div', 'wt-wrap wt-detail');
+    var back = el('a', 'wt-back', tr('back'));
     back.href = '#/';
     wrap.appendChild(back);
 
     var grid = el('div', 'wt-detail-grid');
-    grid.appendChild(mediaNode(item, 'wt-detail-media'));
-    var info = el('div');
-    info.appendChild(el('h1', null, item.title || item.name || ''));
-    if (item.title_latin || item.substance_latin) {
-      info.appendChild(el('p', 'wt-detail-latin', item.title_latin || item.substance_latin));
+    var artBox = el('div', 'wt-detail-art');
+    if (coverOf(c)) {
+      var img = document.createElement('img');
+      img.src = coverOf(c); img.alt = t(c.title);
+      artBox.appendChild(img);
     }
-    if (item.subtitle) info.appendChild(el('p', 'wt-muted', item.subtitle));
+    grid.appendChild(artBox);
 
-    var meta = el('div', 'wt-meta');
-    [['النوع', item.kind], ['العائلة', item.family], ['الشكل', item.form]].forEach(function (pair) {
-      if (!pair[1]) return;
-      var box = el('div', 'wt-meta-item');
-      box.appendChild(el('span', 'wt-meta-label', pair[0]));
-      box.appendChild(el('span', 'wt-meta-value', pair[1]));
-      meta.appendChild(box);
+    var info = el('div');
+    info.appendChild(el('h1', null, t(c.title)));
+    if (c.subtitle) info.appendChild(el('p', 'wt-sub', t(c.subtitle)));
+
+    var pills = el('div', 'wt-pills');
+    if (c.category) {
+      var cat = categoryById(c.category);
+      if (cat) pills.appendChild(el('span', 'wt-pill', t(cat.title)));
+    }
+    if (c.days) pills.appendChild(el('span', 'wt-pill', c.days + ' ' + tr('days')));
+    (c.products || []).forEach(function (pid) {
+      var p = productById(pid);
+      if (p) pills.appendChild(el('span', 'wt-pill', t(p.name)));
     });
-    if (meta.children.length) info.appendChild(meta);
+    info.appendChild(pills);
 
-    if ((item.treats || []).length) {
-      var block = el('div', 'wt-detail-block');
-      block.appendChild(el('h2', null, 'كيعالج'));
-      var tags = el('div', 'wt-card-tags');
-      item.treats.forEach(function (t) { tags.appendChild(el('span', 'wt-tag', t)); });
-      block.appendChild(tags);
+    if (c.body) {
+      var block = el('div', 'wt-block');
+      block.appendChild(el('h2', null, tr('about_group')));
+      var ul = el('ul');
+      String(c.body).split('\n').forEach(function (line) {
+        if (line.trim()) ul.appendChild(el('li', null, line.trim()));
+      });
+      block.appendChild(ul);
       info.appendChild(block);
     }
-    if (item.summary || item.details) {
-      var b2 = el('div', 'wt-detail-block');
-      b2.appendChild(el('h2', null, 'الوصف'));
-      [item.summary, item.details].forEach(function (txt) {
-        if (!txt) return;
-        String(txt).split(/\n{2,}/).forEach(function (para) {
-          if (para.trim()) b2.appendChild(el('p', null, para.trim()));
-        });
-      });
-      info.appendChild(b2);
+
+    var prods = (c.products || []).map(productById).filter(Boolean);
+    if (prods.length) {
+      var pb = el('div', 'wt-block');
+      pb.appendChild(el('h2', null, tr('products_in_group')));
+      var pg = el('div', 'wt-grid');
+      prods.forEach(function (p) { pg.appendChild(productTile(p)); });
+      pb.appendChild(pg);
+      info.appendChild(pb);
     }
-    info.appendChild(el('p', 'wt-note', 'المعلومات هنا للتعريف فقط. ما كتعوضش الطبيب ولا الصيدلي، وأي دوا كيحتاج وصفة خاصو وصفة.'));
+
+    if (c.cards && c.cards.length) {
+      var gb = el('div', 'wt-block');
+      gb.appendChild(el('h2', null, tr('gallery') + ' (' + c.cards.length + ')'));
+      var gal = el('div', 'wt-gallery');
+      c.cards.forEach(function (file) {
+        var a = el('a');
+        a.href = 'images/' + file;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        var im = document.createElement('img');
+        im.src = 'images/' + file; im.alt = t(c.title); im.loading = 'lazy';
+        a.appendChild(im);
+        gal.appendChild(a);
+      });
+      gb.appendChild(gal);
+      info.appendChild(gb);
+    }
+
+    info.appendChild(el('p', 'wt-note', tr('disclaimer')));
     grid.appendChild(info);
     wrap.appendChild(grid);
-    sec.appendChild(wrap);
-    sec.hidden = false;
-    $('#results').hidden = true;
-    $('#topics').hidden = true;
-    $('#home').hidden = true;
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    host.appendChild(wrap);
   }
 
-  function showHome() {
-    $('#detail').hidden = true;
-    $('#results').hidden = false;
-    $('#topics').hidden = false;
-    $('#home').hidden = false;
+  function renderProduct(host, id) {
+    var p = productById(id);
+    if (!p) { location.hash = '#/'; return; }
+    var wrap = el('div', 'wt-wrap wt-detail');
+    var back = el('a', 'wt-back', tr('back'));
+    back.href = '#/';
+    wrap.appendChild(back);
+
+    var grid = el('div', 'wt-detail-grid');
+    var artBox = el('div', 'wt-detail-art');
+    if (p.image) {
+      var img = document.createElement('img');
+      img.src = p.image; img.alt = t(p.name);
+      artBox.appendChild(img);
+    }
+    grid.appendChild(artBox);
+
+    var info = el('div');
+    info.appendChild(el('h1', null, t(p.name)));
+    info.appendChild(el('p', 'wt-sub', p.price + ' ' + (p.currency || 'DH')));
+
+    var used = conditionsUsing(p.id);
+    if (used.length) {
+      var b = el('div', 'wt-block');
+      b.appendChild(el('h2', null, tr('used_in')));
+      var pills = el('div', 'wt-pills');
+      used.forEach(function (c) {
+        var a = el('a', 'wt-pill', t(c.title));
+        a.href = '#/c/' + encodeURIComponent(c.id);
+        pills.appendChild(a);
+      });
+      b.appendChild(pills);
+      info.appendChild(b);
+    }
+    info.appendChild(el('p', 'wt-note', tr('disclaimer')));
+    grid.appendChild(info);
+    wrap.appendChild(grid);
+    host.appendChild(wrap);
+  }
+
+  function renderSearch(host, query) {
+    var wrap = el('div', 'wt-wrap wt-searchpage');
+    wrap.appendChild(el('h1', null, tr('search_title')));
+    var form = el('form', 'wt-searchform');
+    var input = document.createElement('input');
+    input.type = 'search'; input.value = query || '';
+    input.placeholder = tr('search_ph');
+    form.appendChild(input);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      location.hash = '#/s/' + encodeURIComponent(input.value.trim());
+    });
+    wrap.appendChild(form);
+
+    if (!query) {
+      wrap.appendChild(el('p', 'wt-empty', tr('search_hint')));
+      host.appendChild(wrap);
+      return;
+    }
+    var res = search(query);
+    wrap.appendChild(el('p', 'wt-sub', tr('results_for') + ' “' + query + '”'));
+    if (!res.conditions.length && !res.products.length) {
+      var empty = el('div', 'wt-empty');
+      empty.appendChild(el('strong', null, tr('no_results')));
+      empty.appendChild(document.createTextNode(tr('no_results_hint')));
+      wrap.appendChild(empty);
+    }
+    if (res.conditions.length) {
+      wrap.appendChild(row(tr('row_conditions'), res.conditions.map(function (c) { return conditionTile(c); })));
+    }
+    if (res.products.length) {
+      wrap.appendChild(row(tr('row_products'), res.products.map(productTile)));
+    }
+    host.appendChild(wrap);
+  }
+
+  /* ---------- chrome ---------- */
+  function renderChrome() {
+    document.documentElement.lang = LANG === 'darija' ? 'ar' : LANG;
+    document.documentElement.dir = RTL[LANG] ? 'rtl' : 'ltr';
+    $('#wt-q').placeholder = tr('search_ph');
+    $('#wt-foot-note').textContent = tr('footer_note');
+
+    var nav = $('#wt-nav');
+    nav.textContent = '';
+    [['#/', 'nav_home'], ['#/s/' + encodeURIComponent(LANG === 'fr' ? 'diabète' : LANG === 'en' ? 'diabetes' : 'السكري'), 'nav_search']].forEach(function (pair) {
+      var a = el('a', null, tr(pair[1]));
+      a.href = pair[0];
+      nav.appendChild(a);
+    });
+
+    var lang = $('#wt-lang');
+    lang.textContent = '';
+    LANGS.forEach(function (code) {
+      var b = el('button', code === LANG ? 'is-active' : '', (D.i18n.labels && D.i18n.labels[code]) || code);
+      b.type = 'button';
+      b.addEventListener('click', function () { LANG = code; render(); });
+      lang.appendChild(b);
+    });
   }
 
   function route() {
+    var host = $('#wt-view');
+    host.textContent = '';
     var h = location.hash || '#/';
-    var m = h.match(/^#\/item\/(.+)$/);
-    if (m) renderDetail(decodeURIComponent(m[1]));
-    else showHome();
+    var m;
+    if ((m = h.match(/^#\/c\/(.+)$/))) renderCondition(host, decodeURIComponent(m[1]));
+    else if ((m = h.match(/^#\/p\/(.+)$/))) renderProduct(host, decodeURIComponent(m[1]));
+    else if ((m = h.match(/^#\/s\/(.*)$/))) renderSearch(host, decodeURIComponent(m[1] || ''));
+    else renderHome(host);
+    window.scrollTo(0, 0);
   }
 
+  function render() { renderChrome(); route(); }
+
   /* ---------- boot ---------- */
-  function getJSON(path) {
+  function getJSON(path, fallback) {
     return fetch(path, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(path + ' ' + r.status);
       return r.json();
-    });
+    }).catch(function () { return fallback; });
   }
 
   Promise.all([
-    getJSON('medicines.json').catch(function () { return []; }),
-    getJSON('sections.json').catch(function () { return []; }),
-    getJSON('synonyms.json').catch(function () { return {}; })
+    getJSON('conditions.json', []),
+    getJSON('products.json', []),
+    getJSON('categories.json', []),
+    getJSON('i18n.json', {})
   ]).then(function (res) {
-    DATA.medicines = buildIndex(res[0] || []);
-    DATA.sections = (res[1] || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    DATA.synonyms = res[2] || {};
-    renderQuick();
-    renderFilters();
-    renderResults();
-    renderBlocks();
-    route();
+    D.conditions = res[0] || [];
+    D.products = res[1] || [];
+    D.categories = res[2] || [];
+    D.i18n = res[3] || {};
+    buildIndex();
+    render();
 
-    var input = $('#wt-q'), clear = $('#wt-clear'), timer = null;
-    input.addEventListener('input', function () {
-      clear.hidden = !input.value;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(function () {
-        state.q = input.value.trim();
-        renderResults();
-      }, 120);
+    var form = $('#wt-search-form'), input = $('#wt-q');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      location.hash = '#/s/' + encodeURIComponent(input.value.trim());
     });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
-        state.q = input.value.trim();
-        renderResults();
-        document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        e.preventDefault();
+        location.hash = '#/s/' + encodeURIComponent(input.value.trim());
       }
     });
-    clear.addEventListener('click', function () {
-      input.value = ''; clear.hidden = true; state.q = ''; renderResults(); input.focus();
-    });
     window.addEventListener('hashchange', route);
+    window.addEventListener('scroll', function () {
+      $('#wt-head').classList.toggle('is-solid', window.scrollY > 24);
+    }, { passive: true });
   });
 })();

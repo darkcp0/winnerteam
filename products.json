@@ -1,0 +1,255 @@
+[
+ {
+  "id": "gel-cleanser",
+  "name": {
+   "ar": "Gel Cleanser",
+   "fr": "Gel Cleanser",
+   "en": "Gel Cleanser"
+  },
+  "price": 310,
+  "currency": "DH",
+  "image": "images/image-4a9ca84d.jpg",
+  "keywords": {
+   "ar": [
+    "غسول",
+    "جل",
+    "منظف البشرة"
+   ],
+   "fr": [
+    "gel nettoyant",
+    "nettoyant"
+   ],
+   "en": [
+    "cleanser",
+    "face wash"
+   ]
+  }
+ },
+ {
+  "id": "argi-plus",
+  "name": {
+   "ar": "Argi+",
+   "fr": "Argi+",
+   "en": "Argi+"
+  },
+  "price": 935,
+  "currency": "DH",
+  "image": "images/image-72125830.jpg",
+  "keywords": {
+   "ar": [
+    "ارجي",
+    "مشروب",
+    "ارجينين"
+   ],
+   "fr": [
+    "arginine",
+    "boisson"
+   ],
+   "en": [
+    "arginine",
+    "drink"
+   ]
+  }
+ },
+ {
+  "id": "restoring-cream",
+  "name": {
+   "ar": "Restoring Cream",
+   "fr": "Restoring Cream",
+   "en": "Restoring Cream"
+  },
+  "price": 762,
+  "currency": "DH",
+  "image": "images/image-fe405e3d.jpg",
+  "keywords": {
+   "ar": [
+    "كريم",
+    "ترميم"
+   ],
+   "fr": [
+    "crème",
+    "restauration"
+   ],
+   "en": [
+    "cream",
+    "restoring"
+   ]
+  }
+ },
+ {
+  "id": "hand-sanitizer",
+  "name": {
+   "ar": "Hand Sanitizer",
+   "fr": "Hand Sanitizer",
+   "en": "Hand Sanitizer"
+  },
+  "price": 50,
+  "currency": "DH",
+  "image": "images/image-2393041b.jpg",
+  "keywords": {
+   "ar": [
+    "معقم اليدين",
+    "معقم"
+   ],
+   "fr": [
+    "gel hydroalcoolique"
+   ],
+   "en": [
+    "hand sanitizer"
+   ]
+  }
+ },
+ {
+  "id": "propolis-creme",
+  "name": {
+   "ar": "Propolis Creme",
+   "fr": "Propolis Creme",
+   "en": "Propolis Creme"
+  },
+  "price": 322,
+  "currency": "DH",
+  "image": "images/image-7e0e1615.jpg",
+  "keywords": {
+   "ar": [
+    "بروبوليس",
+    "كريم"
+   ],
+   "fr": [
+    "propolis",
+    "crème"
+   ],
+   "en": [
+    "propolis",
+    "cream"
+   ]
+  }
+ },
+ {
+  "id": "lean",
+  "name": {
+   "ar": "Lean",
+   "fr": "Lean",
+   "en": "Lean"
+  },
+  "price": 515,
+  "currency": "DH",
+  "image": "images/image-d7887a46.jpg",
+  "keywords": {
+   "ar": [
+    "مشروب",
+    "حرق الدهون",
+    "نقصان الوزن"
+   ],
+   "fr": [
+    "minceur",
+    "brûle-graisse"
+   ],
+   "en": [
+    "weight loss",
+    "fat burn"
+   ]
+  }
+ },
+ {
+  "id": "propolis-comprimes",
+  "name": {
+   "ar": "Propolis comprimés",
+   "fr": "Propolis comprimés",
+   "en": "Propolis tablets"
+  },
+  "price": 520,
+  "currency": "DH",
+  "image": "images/image-5bafa3f8.jpg",
+  "keywords": {
+   "ar": [
+    "بروبوليس",
+    "حبوب",
+    "مضاد حيوي طبيعي"
+   ],
+   "fr": [
+    "propolis",
+    "comprimés"
+   ],
+   "en": [
+    "propolis",
+    "tablets"
+   ]
+  }
+ },
+ {
+  "id": "calcium",
+  "name": {
+   "ar": "Calcium",
+   "fr": "Calcium",
+   "en": "Calcium"
+  },
+  "price": 394,
+  "currency": "DH",
+  "image": "images/image-0ffeeef8.jpg",
+  "keywords": {
+   "ar": [
+    "كالسيوم",
+    "عظام"
+   ],
+   "fr": [
+    "calcium",
+    "os"
+   ],
+   "en": [
+    "calcium",
+    "bones"
+   ]
+  }
+ },
+ {
+  "id": "illuminating",
+  "name": {
+   "ar": "Illuminating",
+   "fr": "Illuminating",
+   "en": "Illuminating"
+  },
+  "price": 293,
+  "currency": "DH",
+  "image": "images/image-ad513fcb.jpg",
+  "keywords": {
+   "ar": [
+    "تفتيح",
+    "جل",
+    "بشرة"
+   ],
+   "fr": [
+    "illuminant",
+    "gel"
+   ],
+   "en": [
+    "brightening",
+    "gel"
+   ]
+  }
+ },
+ {
+  "id": "dream",
+  "name": {
+   "ar": "Dream",
+   "fr": "Dream",
+   "en": "Dream"
+  },
+  "price": 84,
+  "currency": "DH",
+  "image": "images/image-6931980b.jpg",
+  "keywords": {
+   "ar": [
+    "نوم",
+    "سبراي"
+   ],
+   "fr": [
+    "sommeil",
+    "spray"
+   ],
+   "en": [
+    "sleep",
+    "spray"
+   ]
+  }
+ }
+]
