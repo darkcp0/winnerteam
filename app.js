@@ -326,7 +326,6 @@
       info.appendChild(gb);
     }
 
-    info.appendChild(el('p', 'wt-note', tr('disclaimer')));
     grid.appendChild(info);
     wrap.appendChild(grid);
     host.appendChild(wrap);
@@ -366,7 +365,6 @@
       b.appendChild(pills);
       info.appendChild(b);
     }
-    info.appendChild(el('p', 'wt-note', tr('disclaimer')));
     grid.appendChild(info);
     wrap.appendChild(grid);
     host.appendChild(wrap);
@@ -413,7 +411,6 @@
     document.documentElement.lang = LANG === 'darija' ? 'ar' : LANG;
     document.documentElement.dir = RTL[LANG] ? 'rtl' : 'ltr';
     $('#wt-q').placeholder = tr('search_ph');
-    $('#wt-foot-note').textContent = tr('footer_note');
 
     var nav = $('#wt-nav');
     nav.textContent = '';

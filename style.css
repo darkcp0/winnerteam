@@ -92,7 +92,6 @@ button{font:inherit;color:inherit}
 .wt-block ul{margin:0;padding-inline-start:18px}
 .wt-block li{margin:0 0 8px;color:#dbe4e1}
 .wt-block li:last-child{margin-bottom:0}
-.wt-note{margin:16px 0 0;font-size:.82rem;color:#f0d9a8;background:rgba(240,200,120,.08);border:1px solid rgba(240,200,120,.22);border-radius:12px;padding:12px 14px}
 .wt-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .wt-gallery a{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:#151b26}
 .wt-gallery img{width:100%;height:100%;object-fit:cover}
