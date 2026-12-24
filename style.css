@@ -67,7 +67,7 @@ button{font:inherit;color:inherit}
 .wt-rail{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .wt-rail::-webkit-scrollbar{height:8px}
 .wt-rail::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
-.wt-tile{flex:0 0 auto;width:210px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+.wt-tile{flex:0 0 auto;width:210px;min-width:210px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .18s ease,border-color .18s ease}
 .wt-tile:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(125,226,196,.45)}
 .wt-tile-art{aspect-ratio:1/1;background:#1b2130;position:relative;overflow:hidden}
 .wt-tile-art img{width:100%;height:100%;object-fit:cover}

@@ -230,6 +230,13 @@
     renderHero(host);
     var wrap = el('div', 'wt-wrap');
 
+    /* every product, in the order he sent them, side by side, first on the page */
+    if (D.products.length) {
+      var meds = D.products.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      var mrow = row(tr('row_medicines'), meds.map(productTile), '#/s/' + encodeURIComponent(''));
+      if (mrow) wrap.appendChild(mrow);
+    }
+
     var byCat = {};
     D.conditions.forEach(function (c) {
       var k = c.category || 'other';
@@ -244,9 +251,6 @@
     var rAll = row(tr('row_all'), rest.map(function (c) { return conditionTile(c); }));
     if (rAll) wrap.appendChild(rAll);
 
-    if (D.products.length) {
-      wrap.appendChild(row(tr('row_products'), D.products.map(productTile), '#/s/' + encodeURIComponent(''), tr('see_all')));
-    }
     host.appendChild(wrap);
   }
 

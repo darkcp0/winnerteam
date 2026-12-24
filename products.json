@@ -23,7 +23,8 @@
     "cleanser",
     "face wash"
    ]
-  }
+  },
+  "order": 1
  },
  {
   "id": "argi-plus",
@@ -49,7 +50,8 @@
     "arginine",
     "drink"
    ]
-  }
+  },
+  "order": 2
  },
  {
   "id": "restoring-cream",
@@ -74,7 +76,8 @@
     "cream",
     "restoring"
    ]
-  }
+  },
+  "order": 3
  },
  {
   "id": "hand-sanitizer",
@@ -97,7 +100,8 @@
    "en": [
     "hand sanitizer"
    ]
-  }
+  },
+  "order": 4
  },
  {
   "id": "propolis-creme",
@@ -122,7 +126,8 @@
     "propolis",
     "cream"
    ]
-  }
+  },
+  "order": 5
  },
  {
   "id": "lean",
@@ -148,7 +153,8 @@
     "weight loss",
     "fat burn"
    ]
-  }
+  },
+  "order": 6
  },
  {
   "id": "propolis-comprimes",
@@ -174,7 +180,8 @@
     "propolis",
     "tablets"
    ]
-  }
+  },
+  "order": 7
  },
  {
   "id": "calcium",
@@ -199,7 +206,8 @@
     "calcium",
     "bones"
    ]
-  }
+  },
+  "order": 8
  },
  {
   "id": "illuminating",
@@ -225,7 +233,8 @@
     "brightening",
     "gel"
    ]
-  }
+  },
+  "order": 9
  },
  {
   "id": "dream",
@@ -250,6 +259,7 @@
     "sleep",
     "spray"
    ]
-  }
+  },
+  "order": 10
  }
 ]

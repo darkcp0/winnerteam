@@ -1,14 +1,128 @@
 [
-  { "id": "hormones", "title": { "ar": "الهرمونات والغدد", "darija": "الهرمونات والغدد", "fr": "Hormones et glandes", "en": "Hormones and glands" } },
-  { "id": "weight", "title": { "ar": "الوزن والحمية", "darija": "الوزن والحمية", "fr": "Poids et nutrition", "en": "Weight and nutrition" } },
-  { "id": "skin", "title": { "ar": "الجلد والبشرة", "darija": "الجلد والبشرة", "fr": "Peau et soins", "en": "Skin and care" } },
-  { "id": "digestive", "title": { "ar": "الجهاز الهضمي", "darija": "الجهاز الهضمي", "fr": "Appareil digestif", "en": "Digestive system" } },
-  { "id": "heart", "title": { "ar": "القلب والشرايين", "darija": "القلب والشرايين", "fr": "Cœur et artères", "en": "Heart and arteries" } },
-  { "id": "respiratory", "title": { "ar": "التنفس والرئة", "darija": "التنفس والرية", "fr": "Respiration et poumons", "en": "Breathing and lungs" } },
-  { "id": "joints", "title": { "ar": "المفاصل والعظام", "darija": "المفاصل والعضام", "fr": "Articulations et os", "en": "Joints and bones" } },
-  { "id": "hair", "title": { "ar": "الشعر", "darija": "الشعر", "fr": "Cheveux", "en": "Hair" } },
-  { "id": "fertility", "title": { "ar": "الصحة الإنجابية", "darija": "الصحة الإنجابية", "fr": "Santé reproductive", "en": "Reproductive health" } },
-  { "id": "nerves", "title": { "ar": "الأعصاب والذاكرة", "darija": "الأعصاب والذاكرة", "fr": "Nerfs et mémoire", "en": "Nerves and memory" } },
-  { "id": "urinary", "title": { "ar": "الكلى والمسالك", "darija": "الكلى والمسالك", "fr": "Reins et voies urinaires", "en": "Kidneys and urinary" } },
-  { "id": "eyes", "title": { "ar": "العين", "darija": "العين", "fr": "Yeux", "en": "Eyes" } }
+ {
+  "id": "hormones",
+  "title": {
+   "ar": "الهرمونات والغدد",
+   "darija": "الهرمونات والغدد",
+   "fr": "Hormones et glandes",
+   "en": "Hormones and glands"
+  }
+ },
+ {
+  "id": "weight",
+  "title": {
+   "ar": "الوزن والحمية",
+   "darija": "الوزن والحمية",
+   "fr": "Poids et nutrition",
+   "en": "Weight and nutrition"
+  }
+ },
+ {
+  "id": "skin",
+  "title": {
+   "ar": "الجلد والبشرة",
+   "darija": "الجلد والبشرة",
+   "fr": "Peau et soins",
+   "en": "Skin and care"
+  }
+ },
+ {
+  "id": "digestive",
+  "title": {
+   "ar": "الجهاز الهضمي",
+   "darija": "الجهاز الهضمي",
+   "fr": "Appareil digestif",
+   "en": "Digestive system"
+  }
+ },
+ {
+  "id": "heart",
+  "title": {
+   "ar": "القلب والشرايين",
+   "darija": "القلب والشرايين",
+   "fr": "Cœur et artères",
+   "en": "Heart and arteries"
+  }
+ },
+ {
+  "id": "respiratory",
+  "title": {
+   "ar": "التنفس والرئة",
+   "darija": "التنفس والرية",
+   "fr": "Respiration et poumons",
+   "en": "Breathing and lungs"
+  }
+ },
+ {
+  "id": "joints",
+  "title": {
+   "ar": "المفاصل والعظام",
+   "darija": "المفاصل والعضام",
+   "fr": "Articulations et os",
+   "en": "Joints and bones"
+  }
+ },
+ {
+  "id": "hair",
+  "title": {
+   "ar": "الشعر",
+   "darija": "الشعر",
+   "fr": "Cheveux",
+   "en": "Hair"
+  }
+ },
+ {
+  "id": "fertility",
+  "title": {
+   "ar": "الصحة الإنجابية",
+   "darija": "الصحة الإنجابية",
+   "fr": "Santé reproductive",
+   "en": "Reproductive health"
+  }
+ },
+ {
+  "id": "nerves",
+  "title": {
+   "ar": "الأعصاب والذاكرة",
+   "darija": "الأعصاب والذاكرة",
+   "fr": "Nerfs et mémoire",
+   "en": "Nerves and memory"
+  }
+ },
+ {
+  "id": "urinary",
+  "title": {
+   "ar": "الكلى والمسالك",
+   "darija": "الكلى والمسالك",
+   "fr": "Reins et voies urinaires",
+   "en": "Kidneys and urinary"
+  }
+ },
+ {
+  "id": "eyes",
+  "title": {
+   "ar": "العين",
+   "darija": "العين",
+   "fr": "Yeux",
+   "en": "Eyes"
+  }
+ },
+ {
+  "id": "beauty",
+  "title": {
+   "ar": "الجمال والجسم",
+   "darija": "الجمال والجسم",
+   "fr": "Beauté et corps",
+   "en": "Beauty and body"
+  }
+ },
+ {
+  "id": "blood",
+  "title": {
+   "ar": "الدم",
+   "darija": "الدم",
+   "fr": "Sang",
+   "en": "Blood"
+  }
+ }
 ]

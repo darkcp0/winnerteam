@@ -7,24 +7,26 @@
    "fr": "Traitement du diabète",
    "en": "Diabetes treatment"
   },
-  "subtitle": {
-   "ar": "مجموعة كاملة للحالة",
-   "darija": "مجموعة كاملة للحالة",
-   "fr": "Groupe complet",
-   "en": "Complete group"
-  },
+  "category": "hormones",
+  "cards": [
+   "image-05f147c9.jpg",
+   "image-8849bc30.jpg",
+   "image-19fe8b7a.jpg",
+   "image-1153984b.jpg",
+   "image-34653044.jpg"
+  ],
+  "products": [],
   "keywords": {
    "ar": [
     "السكري",
     "السكر",
+    "سكر الدم",
     "تحلون الدم",
-    "البنكرياس",
-    "الانسولين"
+    "البنكرياس"
    ],
    "darija": [
     "السكر",
-    "سكر الدم",
-    "السخفة"
+    "سكر الدم"
    ],
    "fr": [
     "diabète",
@@ -39,16 +41,7 @@
     "insulin"
    ]
   },
-  "category": "hormones",
   "days": 30,
-  "products": [],
-  "cards": [
-   "image-05f147c9.jpg",
-   "image-8849bc30.jpg",
-   "image-19fe8b7a.jpg",
-   "image-1153984b.jpg",
-   "image-34653044.jpg"
-  ],
   "body": "المجموعة علاج السكري فيها ثلات منتجات: مشروب + جوج كينات\nالمشروب ينضم نسبة تحلون الدم و يجدد خلايا البنكرياس\nالكينا فيها معدن الكروميوم يحفز البنكرياس على إفراز الانسولين\nالكينا فيها الفيتامينات التي تعطي للجسم القوة\nطبيعية 100% و مصادق عليها من وزارة الصحة\nنتيجة مضمونة و مافيهاش اضرار جانبية\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة"
  },
  {
@@ -59,12 +52,18 @@
    "fr": "Traitement d'Alzheimer",
    "en": "Alzheimer's treatment"
   },
-  "subtitle": {
-   "ar": "مجموعة كاملة للحالة",
-   "darija": "مجموعة كاملة للحالة",
-   "fr": "Groupe complet",
-   "en": "Complete group"
-  },
+  "category": "nerves",
+  "cards": [
+   "image-81a4618b.jpg",
+   "image-44634990.jpg",
+   "image-19eb6e40.jpg",
+   "image-81f48eff.jpg",
+   "image-a2c8aa96.jpg",
+   "image-df01d13e.jpg",
+   "image-7bee4070.jpg",
+   "image-dc03112a.jpg"
+  ],
+  "products": [],
   "keywords": {
    "ar": [
     "الزهايمر",
@@ -88,18 +87,7 @@
     "forgetfulness"
    ]
   },
-  "category": "nerves",
   "days": 30,
-  "products": [],
-  "cards": [
-   "image-81a4618b.jpg",
-   "image-44634990.jpg",
-   "image-19eb6e40.jpg",
-   "image-a2c8aa96.jpg",
-   "image-df01d13e.jpg",
-   "image-7bee4070.jpg",
-   "image-dc03112a.jpg"
-  ],
   "body": "المجموعة علاج الزهايمر فيها ثلات منتجات: مشروب + جوج كينات\nالمشروب تحفز الجسم لتجديد الخلايا بطريقة صحيحة\nالكينا توزع الدم بطريقة منتضمة للدماغ\nالكينا تنضم الدورة الدموية و ترفع من نسبة التركيز\nطبيعية 100% و مصادق عليها من وزارة الصحة\nنتيجة مضمونة و مافيهاش اضرار جانبية\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة"
  },
  {
@@ -110,12 +98,18 @@
    "fr": "Arrêt du tabac",
    "en": "Quitting smoking"
   },
-  "subtitle": {
-   "ar": "مجموعة كاملة للحالة",
-   "darija": "مجموعة كاملة للحالة",
-   "fr": "Groupe complet",
-   "en": "Complete group"
-  },
+  "category": "respiratory",
+  "cards": [
+   "image-5811ddfd.jpg",
+   "image-3fe57d38.jpg",
+   "image-12125ba3.jpg",
+   "image-0886aea3.jpg",
+   "image-3c08e3d2.jpg",
+   "image-3701a9d1.jpg",
+   "image-0ccd014b.jpg",
+   "image-15110aa1.jpg"
+  ],
+  "products": [],
   "keywords": {
    "ar": [
     "التدخين",
@@ -143,19 +137,1241 @@
     "quit"
    ]
   },
-  "category": "respiratory",
   "days": 30,
-  "products": [],
-  "cards": [
-   "image-5811ddfd.jpg",
-   "image-3fe57d38.jpg",
-   "image-12125ba3.jpg",
-   "image-0886aea3.jpg",
-   "image-3c08e3d2.jpg",
-   "image-3701a9d1.jpg",
-   "image-0ccd014b.jpg",
-   "image-15110aa1.jpg"
-  ],
   "body": "المجموعة الإقلاع عن التدخين فيها مشروب و كينة.\nهذه الوصفة تنقيلك الرئة من تراكم التدخين\nهذه الوصفة تجدد الخلايا ديال الرئة\nهذه الوصفة تغنيك على النيكوتين و تخليك تنقص من السجائر بالتدريج حتى تحيدو نهائيا\nطبيعية 100% و مصادق عليها من وزارة الصحة، نتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لان هذا تخصصي."
+ },
+ {
+  "id": "weight-loss",
+  "title": {
+   "ar": "نقصان الوزن",
+   "darija": "نقصان الوزن",
+   "fr": "Perte de poids",
+   "en": "Weight loss"
+  },
+  "category": "weight",
+  "cards": [],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "نقصان الوزن",
+    "انقاص الوزن",
+    "الدهون",
+    "الحمية"
+   ],
+   "darija": [
+    "نقصان الوزن",
+    "نقص الوزن",
+    "الحمية"
+   ],
+   "fr": [
+    "perte de poids",
+    "maigrir",
+    "régime"
+   ],
+   "en": [
+    "weight loss",
+    "slimming",
+    "diet"
+   ]
+  },
+  "days": 30,
+  "body": "المجموعة نقصان الوزن فيها ثلات منتجات: مشروب + جوج كينات\nهذه المشروب يغسل المعدة و ينضم قوة الامتصاص و ينضم الهرمونات\nهذه الكينة تحرق جميع الدهون الزائدة و المتراكمة في الجسم\nهذه الكينة تنقي الجسم من السموم و تحفز الخلايا على التجدد بطريقة صحيحة و تدعم الجسم بكل ما يحتاجه خلال الحمية\nطبيعية 100% و مصادق عليها من وزارة الصحة، نتيجة مضمونة و مافيهاش اضرار جانبية\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة"
+ },
+ {
+  "id": "digestive",
+  "title": {
+   "ar": "علاج الجهاز الهضمي",
+   "darija": "علاج الجهاز الهضمي",
+   "fr": "Appareil digestif",
+   "en": "Digestive system"
+  },
+  "category": "digestive",
+  "cards": [
+   "image-70e35a9b.jpg",
+   "image-b1016ad6.jpg",
+   "image-8667eb20.jpg",
+   "image-9b695c70.jpg",
+   "image-ba8c6304.jpg",
+   "image-80536304.jpg",
+   "image-e5f02fc6.jpg",
+   "image-23c675ee.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الجهاز الهضمي",
+    "القولون",
+    "الهضم",
+    "المعدة"
+   ],
+   "darija": [
+    "الجهاز الهضمي",
+    "القولون",
+    "المعدة"
+   ],
+   "fr": [
+    "digestif",
+    "côlon",
+    "intestin"
+   ],
+   "en": [
+    "digestive",
+    "colon",
+    "gut"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة علاج الجهاز الهضمي.\nالمجموعة فيها مشروب و كينة.\nتغسل الجهاز الهضمي من جميع تراكمات.\nتجدد جميع خلايا الجهاز الهضمي.\nتقضي على المكروبات بواسطة البريبيوتيك.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "hemorrhoids",
+  "title": {
+   "ar": "علاج البواسير",
+   "darija": "علاج البواسير",
+   "fr": "Traitement des hémorroïdes",
+   "en": "Hemorrhoids treatment"
+  },
+  "category": "digestive",
+  "cards": [
+   "image-22715230.jpg",
+   "image-38b73d20.jpg",
+   "image-ca8b1d36.jpg",
+   "image-d6167775.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "البواسير",
+    "الباسور"
+   ],
+   "darija": [
+    "البواسير"
+   ],
+   "fr": [
+    "hémorroïdes"
+   ],
+   "en": [
+    "hemorrhoids"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة علاج البواسير.\nالمجموعة فيها اربع منتجات: مشروب + پوماد.\nتجدد الخلايا و جميع لانسجة الجلدية.\nتتكون من كمية مهمة من الاياف.\nتقضي على التهاب الباسور بصفة نهائية و ليس مؤقتة.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "joints",
+  "title": {
+   "ar": "علاج المفاصل",
+   "darija": "علاج المفاصل",
+   "fr": "Traitement des articulations",
+   "en": "Joint treatment"
+  },
+  "category": "joints",
+  "cards": [
+   "image-fdb30aca.jpg",
+   "image-09d1cd7a.jpg",
+   "image-ad66ce19.jpg",
+   "image-93c5baca.jpg",
+   "image-2b3f3890.jpg",
+   "image-51a4e9a1.jpg",
+   "image-03cc7f54.jpg",
+   "image-8beea1fc.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "المفاصل",
+    "خشونة المفاصل",
+    "الغضروف",
+    "الجلوكوزامين"
+   ],
+   "darija": [
+    "المفاصل",
+    "الركبة"
+   ],
+   "fr": [
+    "articulations",
+    "cartilage",
+    "glucosamine"
+   ],
+   "en": [
+    "joints",
+    "cartilage",
+    "glucosamine"
+   ]
+  },
+  "days": 30,
+  "body": "المجموعة علاج المفاصل فيها منتجان : مشروب + كينة\nهذا المشروب يجدد خلايا الغضروف و يعطيه الصلابة\nفيها الكونديتن مُكوَّن للغضروف و يعالج خشونة المفاصل\nفيها الجلوكوزامين يعالج آلام و التهاب المفاصل و هشاشة العظام المَفاصِل\nطبيعية 100% و مصادق عليها من وزارة الصحة\nنتيجة مضمونة و مافيهاش اضرار جانبية\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة"
+ },
+ {
+  "id": "rheumatism",
+  "title": {
+   "ar": "علاج الروماتيزم",
+   "darija": "علاج الروماتيزم",
+   "fr": "Traitement du rhumatisme",
+   "en": "Rheumatism treatment"
+  },
+  "category": "joints",
+  "cards": [
+   "image-19205d6e.jpg",
+   "image-3fa36fd5.jpg",
+   "image-b948a329.jpg",
+   "image-9346ee6c.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الروماتيزم",
+    "وجع المفاصل",
+    "التهاب المفاصل"
+   ],
+   "darija": [
+    "الروماتيزم",
+    "وجع المفاصل"
+   ],
+   "fr": [
+    "rhumatisme",
+    "articulations"
+   ],
+   "en": [
+    "rheumatism",
+    "joint pain"
+   ]
+  }
+ },
+ {
+  "id": "h-pylori",
+  "title": {
+   "ar": "علاج جرثومة المعدة",
+   "darija": "علاج جرثومة المعدة",
+   "fr": "Traitement de l'Helicobacter pylori",
+   "en": "H. pylori treatment"
+  },
+  "category": "digestive",
+  "cards": [
+   "image-790fe34a.jpg",
+   "image-12115c65.jpg",
+   "image-8ed79634.jpg",
+   "image-c8469229.jpg",
+   "image-a13c81bd.jpg",
+   "image-3b455dab.jpg",
+   "image-8d5230ff.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "جرثومة المعدة",
+    "الجرثومة",
+    "المعدة",
+    "الاليسين"
+   ],
+   "darija": [
+    "جرثومة المعدة",
+    "الجرثومة"
+   ],
+   "fr": [
+    "helicobacter",
+    "estomac",
+    "bactérie"
+   ],
+   "en": [
+    "h pylori",
+    "stomach",
+    "bacteria"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة علاج جرثومة المعدة.\nالمجموعة فيها مشروب و جوج كينة.\nتغسل الجهاز الهضمي من جميع تراكمات.\nتجدد جميع خلايا الجهاز الهضمي.\nتقضي على المكروبات بواسطة البريبيوتيك.\nتفرز الاليسين الذي يقضي على جرثومة المعدة.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "detox",
+  "title": {
+   "ar": "ديتوكس لنقصان الوزن",
+   "darija": "ديتوكس لنقصان الوزن",
+   "fr": "Détox minceur",
+   "en": "Detox weight loss"
+  },
+  "category": "weight",
+  "cards": [
+   "image-584f1028.jpg",
+   "image-2b9b5807.jpg",
+   "image-53b6eff2.jpg",
+   "image-61629fb0.jpg",
+   "image-c110f9f7.jpg",
+   "image-e0a17d77.jpg",
+   "image-66798a55.jpg",
+   "image-f244b287.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "ديتوكس",
+    "السمنة",
+    "التخسيس",
+    "حرق الدهون"
+   ],
+   "darija": [
+    "ديتوكس",
+    "السمنة",
+    "التخسيس"
+   ],
+   "fr": [
+    "détox",
+    "minceur",
+    "brûle-graisse"
+   ],
+   "en": [
+    "detox",
+    "weight loss",
+    "fat burn"
+   ]
+  },
+  "days": 9,
+  "body": "بصفتي متخصص في مجموعة ديتوكس لنقصان الوزن.\nيضمن لك نقصان الوزن من 5 الى12 كيلو في 9 ايام فقط.\nيغسل الجهاز الهضمي و ينضم قوة الامتصاص و حتى الهرمونات.\nيحرق جميع الدهون الزائدة و المتراكمة في الجسم.\nينقي الجسم من السموم.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 9 يوم د الاستعمال خطوة بخطوة لانها تتكون من مرحلتين.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "vitiligo",
+  "title": {
+   "ar": "علاج البرص",
+   "darija": "علاج البرص",
+   "fr": "Traitement du vitiligo",
+   "en": "Vitiligo treatment"
+  },
+  "category": "skin",
+  "cards": [
+   "image-8198b03c.jpg",
+   "image-ef698db1.jpg",
+   "image-2692ee31.jpg",
+   "image-57ff7241.jpg",
+   "image-481f8d7f.jpg",
+   "image-c3927c40.jpg",
+   "image-0ecaf830.jpg",
+   "image-2fb53134.jpg",
+   "image-ebd78f85.jpg",
+   "image-8222818c.jpg",
+   "image-a778503a.jpg",
+   "image-c6e938b9.jpg",
+   "image-33c5f912.jpg",
+   "image-58eab0a9.jpg",
+   "image-d414c8fb.jpg",
+   "image-7e8b8f05.jpg",
+   "image-098a2ec2.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "البرص",
+    "البهاق",
+    "الميلانين",
+    "لون البشرة"
+   ],
+   "darija": [
+    "البرص",
+    "البهاق"
+   ],
+   "fr": [
+    "vitiligo",
+    "mélanine",
+    "peau"
+   ],
+   "en": [
+    "vitiligo",
+    "melanin",
+    "skin"
+   ]
+  },
+  "days": 45,
+  "body": "بصفتي متخصص في وصفة علاج البرص.\nالمجموعة فيها اربع منتجات: مشروب + جوج كينات + پوماد.\nهذه الوصفة تجدد خلايا الجلد\nهذه الوصفة تعزز افراز هرمون الميلانين.\nالميلانين هي الهرمون المسؤول على لون البشرة، و هكذا يكون العلاج من داخل الجسم\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 45 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "thinness",
+  "title": {
+   "ar": "علاج النحافة",
+   "darija": "علاج النحافة",
+   "fr": "Traitement de la maigreur",
+   "en": "Underweight treatment"
+  },
+  "category": "weight",
+  "cards": [
+   "image-6cb31f23.jpg",
+   "image-475f8d16.jpg",
+   "image-633ee54e.jpg",
+   "image-d3c087ae.jpg",
+   "image-1a85920b.jpg",
+   "image-5731de12.jpg",
+   "image-d3388580.jpg",
+   "image-4c747546.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "النحافة",
+    "نقص الوزن",
+    "زيادة الوزن",
+    "البروتين"
+   ],
+   "darija": [
+    "النحافة",
+    "نقصان الوزن"
+   ],
+   "fr": [
+    "maigreur",
+    "prendre du poids",
+    "protéines"
+   ],
+   "en": [
+    "underweight",
+    "weight gain",
+    "protein"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة علاج النحافة.\nالمجموعة فيها ثلات منتجات: مشروب + بودر + كينة.\nهذه المشروب يغسل المعدة و اهداب الامتصاص باش تستافد من التغذية 100%.\nهذه البودر فيها البروتينات نباتية و الكاربوهدرات باش تزيد الوزن بطريقة طبيعية.\nهذه الكينا تخليك ملي تزيد الوزن ما ترجعش تنقص الوزن من بعد.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "thyroid",
+  "title": {
+   "ar": "علاج الغدة الدرقية",
+   "darija": "علاج الغدة الدرقية",
+   "fr": "Traitement de la thyroïde",
+   "en": "Thyroid treatment"
+  },
+  "category": "hormones",
+  "cards": [
+   "image-5f078d0c.jpg",
+   "image-ec6e6632.jpg",
+   "image-3fb6b63f.jpg",
+   "image-a3da50af.jpg",
+   "image-9b3951ae.jpg",
+   "image-6517fd0d.jpg",
+   "image-8589fc43.jpg",
+   "image-1f094004.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الغدة الدرقية",
+    "الغدة",
+    "هرمون TSH",
+    "اليود"
+   ],
+   "darija": [
+    "الغدة الدرقية",
+    "الغدة"
+   ],
+   "fr": [
+    "thyroïde",
+    "iode",
+    "hormones"
+   ],
+   "en": [
+    "thyroid",
+    "iodine",
+    "hormones"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة علاج الغدة الدرقية.\nالمجموعة فيها ثلات منتجات: مشروب و2 كينات.\nتجدد خلايا الجسم خلال 21 و 24 يوم و تنضم هرمونات الجسم.\nتنضم هرمون TSH و T3و T4 وتغنيك على إجراء عملية جراحية.\nتعوض نقص مضادات الاكسدة و المعادن كالكالسيوم و اليود.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "skincare",
+  "title": {
+   "ar": "العناية التامة بالبشرة",
+   "darija": "العناية التامة بالبشرة",
+   "fr": "Soin complet de la peau",
+   "en": "Full skin care"
+  },
+  "category": "skin",
+  "cards": [
+   "image-8b0f81fd.jpg",
+   "image-04fb5875.jpg",
+   "image-6fe2e8c3.jpg",
+   "image-a0674fb2.jpg",
+   "image-431bce25.jpg",
+   "image-7adfc386.jpg",
+   "image-d14008a1.jpg"
+  ],
+  "products": [
+   "restoring-cream",
+   "propolis-creme",
+   "illuminating"
+  ],
+  "keywords": {
+   "ar": [
+    "العناية بالبشرة",
+    "البشرة",
+    "الكولاجين",
+    "الهالات السوداء"
+   ],
+   "darija": [
+    "البشرة",
+    "العناية"
+   ],
+   "fr": [
+    "soin de la peau",
+    "collagène",
+    "visage"
+   ],
+   "en": [
+    "skin care",
+    "collagen",
+    "face"
+   ]
+  },
+  "body": "بصفتي متخصص في مجموعة العناية التامة بالبشرة.\nالمجموعة فيها ثلات كريمات.\nتعزز هرمون الكولاجين و ايلاستين و الميلانين المسؤول على لون البشرة.\nتجدد الخلايا الميتة للبشرة و تفتيحها و تقلل ضهور المسام الكبيرة.\nكيحيد اثار الشيخوخة و يوحد لون البشرة و يعالج الهالات السوداء.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك طريقة الاستعمال خطوة بخطوة.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "curves",
+  "title": {
+   "ar": "تكبير الصدر و الارداف",
+   "darija": "تكبير الصدر و الارداف",
+   "fr": "Poitrine et fessiers",
+   "en": "Chest and hips"
+  },
+  "category": "beauty",
+  "cards": [
+   "image-e5d62fbc.jpg",
+   "image-ebeee312.jpg",
+   "image-d297ccab.jpg",
+   "image-b5ac53bb.jpg",
+   "image-95efb3b7.jpg",
+   "image-6d8ec741.jpg",
+   "image-d7f07a8f.jpg",
+   "image-a2ecfe7b.jpg",
+   "image-a8a3189b.jpg",
+   "image-14b0e1d9.jpg",
+   "image-26c08176.jpg",
+   "image-d18c3c2a.jpg",
+   "image-5002f5fc.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "تكبير الصدر",
+    "الارداف",
+    "المؤخرة",
+    "الكولاجين"
+   ],
+   "darija": [
+    "تكبير الصدر",
+    "الارداف"
+   ],
+   "fr": [
+    "poitrine",
+    "fessiers"
+   ],
+   "en": [
+    "breast",
+    "hips",
+    "curves"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة تكبير الصدر و الارداف.\nالمجموعة فيها ثلات منتجات: مشروب + كينة + بومادة.\nتفرز هرمون الاندروجين المسؤول عن يكبر الصدر و الارداف عند البلوغ.\nتفرز هرمون الجسفرون يهييج المناطق الانثوية.\nكتزيد الكولاجين و الايلاستين لتكبير حجم الصدر او المؤخرة.\nتغذي الجسم بالبروتينات النباتية و الكاربوهدرات.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "freckles",
+  "title": {
+   "ar": "النمش والكلف",
+   "darija": "النمش والكلف",
+   "fr": "Taches et mélasma",
+   "en": "Freckles and melasma"
+  },
+  "category": "skin",
+  "cards": [
+   "image-9946f44f.jpg",
+   "image-c3cdaac5.jpg",
+   "image-337e06ac.jpg",
+   "image-e17d35dd.jpg",
+   "image-b7b9a156.jpg",
+   "image-f6b9a2fa.jpg",
+   "image-646476df.jpg",
+   "image-46af91a6.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "النمش",
+    "الكلف",
+    "تصبغات",
+    "البقع"
+   ],
+   "darija": [
+    "النمش",
+    "الكلف"
+   ],
+   "fr": [
+    "taches",
+    "mélasma",
+    "pigmentation"
+   ],
+   "en": [
+    "freckles",
+    "melasma",
+    "dark spots"
+   ]
+  },
+  "days": 21,
+  "body": "المجموعة النمش والكلف فيها جوج دلمنتجات: بومادة + صابونة\nهذه الوصفة تجدد خلايا الجلد في 21 يوم\nطبيعية 100% و مصادق عليها من وزارة الصحة\nنتيجة مضمونة و مجربة\nانا اعطيك طريقة الاستعمال لانها مهمة"
+ },
+ {
+  "id": "pregnancy",
+  "title": {
+   "ar": "علاج الحمل",
+   "darija": "علاج الحمل",
+   "fr": "Traitement de la fertilité",
+   "en": "Pregnancy support"
+  },
+  "category": "fertility",
+  "cards": [
+   "image-ca1315c6.jpg",
+   "image-4f2ac731.jpg",
+   "image-20fdfa98.jpg",
+   "image-cc8206a4.jpg",
+   "image-6658457d.jpg",
+   "image-ebe77e47.jpg",
+   "image-1a146ecc.jpg",
+   "image-42417601.jpg",
+   "image-2650639a.jpg",
+   "image-a2560674.jpg",
+   "image-bb19f773.jpg",
+   "image-68855824.jpg",
+   "image-fef68596.jpg",
+   "image-f1820056.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الحمل",
+    "تأخر الحمل",
+    "مشاكل الإنجاب",
+    "الخصوبة",
+    "الرحم"
+   ],
+   "darija": [
+    "الحمل",
+    "تاخر الحمل",
+    "الانجاب"
+   ],
+   "fr": [
+    "grossesse",
+    "fertilité",
+    "concevoir"
+   ],
+   "en": [
+    "pregnancy",
+    "fertility",
+    "conceiving"
+   ]
+  },
+  "days": 45,
+  "body": "بصفتي متخصص في وصفة علاج الحمل.\nالمجموعة فيها اربع منتجات: مشروب + ثلاثة كينات.\nتعالج الالتهابات الجهاز التناسلي و تجدد الخلايا ديالو.\nتعزز هرمون الإستروجين المسؤول عن تهيئة الرحم للحمل.\nتعزز هرمون البروجسترون الذي ينظيم الدورة الشهرية.\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 45 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان."
+ },
+ {
+  "id": "varicose",
+  "title": {
+   "ar": "علاج الدوالي",
+   "darija": "علاج الدوالي",
+   "fr": "Traitement des varices",
+   "en": "Varicose veins"
+  },
+  "category": "heart",
+  "cards": [
+   "image-3e17ff1c.jpg",
+   "image-738a23a9.jpg",
+   "image-1e7b4bc9.jpg",
+   "image-61e1dbb1.jpg",
+   "image-2f1c95c9.jpg",
+   "image-a8d1228f.jpg",
+   "image-964a33e1.jpg",
+   "image-5bde0515.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الدوالي",
+    "الاوردة",
+    "الشرايين",
+    "الدورة الدموية"
+   ],
+   "darija": [
+    "الدوالي",
+    "العروق"
+   ],
+   "fr": [
+    "varices",
+    "veines",
+    "circulation"
+   ],
+   "en": [
+    "varicose",
+    "veins",
+    "circulation"
+   ]
+  },
+  "days": 30,
+  "body": "المجموعة علاج الدوالي فيها ثلات منتجات: مشروب + كينة + پومادة\nالمشروب ينضم نسبة تحلون الدم و الدورة الدموية\nالكينا تقوي القلب و تحفز عمل الشرايين\nپومادة هي ماساج لتسترخي الشرايين و الاوردة\nطبيعية 100% و مصادق عليها من وزارة الصحة\nنتيجة مضمونة و مافيهاش اضرار جانبية\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة"
+ },
+ {
+  "id": "eczema",
+  "title": {
+   "ar": "الاكزيما",
+   "darija": "الاكزيما",
+   "fr": "Eczéma",
+   "en": "Eczema"
+  },
+  "category": "skin",
+  "cards": [],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الاكزيما",
+    "الجلد",
+    "الحكة"
+   ],
+   "darija": [
+    "الاكزيما"
+   ],
+   "fr": [
+    "eczéma",
+    "peau",
+    "démangeaison"
+   ],
+   "en": [
+    "eczema",
+    "skin",
+    "itching"
+   ]
+  },
+  "days": 30,
+  "body": "مجموعة الاكزيما فيها ثلاث منتجات: مشروب + كينة + پوماد\nهذه الوصفة تجدد الانسجة الجلدية من الاصل بطريقة صحيحة\nهذه الوصفة تغسل المعدة و تنظم جميع الهرمونات و تقوي المناعة الجلدية\nالوصفة متكاملة لتعالج مرض الاكزيما من الاصل لان الاكزيما مشكل داخلي و ليس خارجي\nطبيعية 100% و مصادق عليها من وزارة الصحة، نتيجة مضمونة و مافيهاش اضرار جانبية\nانا اتتبع معك طريقة الاستعمال 30 يوم خطوة بخطوة لان هذا تخصصي"
+ },
+ {
+  "id": "hair",
+  "title": {
+   "ar": "علاج الشعر",
+   "darija": "علاج الشعر",
+   "fr": "Traitement des cheveux",
+   "en": "Hair treatment"
+  },
+  "category": "hair",
+  "cards": [
+   "image-71c01542.jpg",
+   "image-43cf50d7.jpg",
+   "image-731e8477.jpg",
+   "image-752789ee.jpg",
+   "image-07def618.jpg",
+   "image-0cdc877c.jpg",
+   "image-dc6961a3.jpg",
+   "image-20d654ec.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الشعر",
+    "تساقط الشعر",
+    "القشرة",
+    "الشامبو"
+   ],
+   "darija": [
+    "الشعر",
+    "تساقط الشعر"
+   ],
+   "fr": [
+    "cheveux",
+    "chute",
+    "pellicules"
+   ],
+   "en": [
+    "hair",
+    "hair loss",
+    "dandruff"
+   ]
+  },
+  "body": "المجموعة علاج الشعر فيها ثلات منتجات : شامبو خاص + بلسم + رشاش\nالوصفة اساسها الالوفيرا التي تجدد خلايا الشعر و تخترق الجلد لتصل الى بصيلات الشعر لتجددها\nالشامبو و بلسمه يرطيب ويقوية الشعر و يخلصه من القشرة\nالرشاش فيه بروتينات تتحلل في الماء، يعالج مشكلة تساقط الشعر يساعد في تكثيف و نموه الشعر\nطبيعية 100% و مصادق عليها من وزارة الصحة\nانا اتبع معك طريقة الاستعمال خطوة بخطوة"
+ },
+ {
+  "id": "prostate",
+  "title": {
+   "ar": "علاج الپروستات",
+   "darija": "علاج الپروستات",
+   "fr": "Traitement de la prostate",
+   "en": "Prostate treatment"
+  },
+  "category": "urinary",
+  "cards": [
+   "image-f346177e.jpg",
+   "image-c5e7afa5.jpg",
+   "image-6b48bbdc.jpg",
+   "image-9cf86caf.jpg",
+   "image-cfbe6e8e.jpg",
+   "image-43c88f24.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "البروستات",
+    "الپروستات",
+    "التستوستيرون",
+    "الزنك"
+   ],
+   "darija": [
+    "البروستات"
+   ],
+   "fr": [
+    "prostate",
+    "testostérone",
+    "zinc"
+   ],
+   "en": [
+    "prostate",
+    "testosterone",
+    "zinc"
+   ]
+  },
+  "days": 30,
+  "body": "بصفتي متخصص في وصفة علاج الپروستات .\nالمجموعة فيها ثلات منتجات: مشروب و جوج كينات.\nتفرز هرمون الاندروجين المسؤول عن التجديد السليم لخلايا الپروستات.\nهرمون الأندروستينون أندروستيرون و التستوستيرون يدعمون وضائف الپروستات\nيدعم الجسم بالزنك و السلينيوم للحفاظ على مستويات التستوستيرون\nمضادات الأكسدة الكيرسيتين والليكوبين حاسمة لصحة البروستاتا\nطبيعية 100% و مصادق عليها من وزارة الصحة.\nنتيجة مضمونة و مافيهاش اضرار جانبية.\nانا اتبع معك 30 يوم د الاستعمال خطوة بخطوة لانها تتغير كل أسبوع.\nالمجموعة تصلك للبيت بالمجان خلال يومان"
+ },
+ {
+  "id": "depression",
+  "title": {
+   "ar": "علاج الاكتئاب",
+   "darija": "علاج الاكتئاب",
+   "fr": "Traitement de la dépression",
+   "en": "Depression treatment"
+  },
+  "category": "nerves",
+  "cards": [
+   "image-a68f2908.jpg",
+   "image-6793aa18.jpg",
+   "image-c70739f2.jpg",
+   "image-26ad45fc.jpg",
+   "image-f5583934.jpg",
+   "image-e803dd6e.jpg",
+   "image-d8b9a91a.jpg",
+   "image-46af2689.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الاكتئاب",
+    "الحزن",
+    "المزاج",
+    "التوتر"
+   ],
+   "darija": [
+    "الاكتئاب",
+    "الضيقة"
+   ],
+   "fr": [
+    "dépression",
+    "humeur",
+    "anxiété"
+   ],
+   "en": [
+    "depression",
+    "mood",
+    "anxiety"
+   ]
+  }
+ },
+ {
+  "id": "kidney",
+  "title": {
+   "ar": "علاج الكلى",
+   "darija": "علاج الكلى",
+   "fr": "Traitement des reins",
+   "en": "Kidney treatment"
+  },
+  "category": "urinary",
+  "cards": [
+   "image-7de1cc0a.jpg",
+   "image-80f06135.jpg",
+   "image-f2b7bb33.jpg",
+   "image-a4dba87d.jpg",
+   "image-9b4b002e.jpg",
+   "image-06a69bd9.jpg",
+   "image-01772243.jpg",
+   "image-585cbdd5.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الكلى",
+    "الكلي",
+    "حصى",
+    "المسالك"
+   ],
+   "darija": [
+    "الكلى",
+    "الكلي"
+   ],
+   "fr": [
+    "reins",
+    "rein",
+    "voies urinaires"
+   ],
+   "en": [
+    "kidneys",
+    "kidney",
+    "urinary"
+   ]
+  }
+ },
+ {
+  "id": "blood-pressure",
+  "title": {
+   "ar": "علاج ضغط الدم",
+   "darija": "علاج ضغط الدم",
+   "fr": "Traitement de la tension",
+   "en": "Blood pressure"
+  },
+  "category": "heart",
+  "cards": [
+   "image-cd7e0032.jpg",
+   "image-4d2cd061.jpg",
+   "image-53397a71.jpg",
+   "image-0237b784.jpg",
+   "image-ac050ac9.jpg",
+   "image-649fc7b5.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "ضغط الدم",
+    "الضغط",
+    "التوتر",
+    "القلب"
+   ],
+   "darija": [
+    "الضغط",
+    "ضغط الدم"
+   ],
+   "fr": [
+    "tension",
+    "hypertension",
+    "cœur"
+   ],
+   "en": [
+    "blood pressure",
+    "hypertension",
+    "heart"
+   ]
+  }
+ },
+ {
+  "id": "eyes",
+  "title": {
+   "ar": "امراض العين",
+   "darija": "امراض العين",
+   "fr": "Maladies des yeux",
+   "en": "Eye conditions"
+  },
+  "category": "eyes",
+  "cards": [
+   "image-393fdb92.jpg",
+   "image-b25c7b0a.jpg",
+   "image-a29314ab.jpg",
+   "image-fc56d280.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "العين",
+    "امراض العين",
+    "النظر",
+    "التهاب العين"
+   ],
+   "darija": [
+    "العين",
+    "العينين"
+   ],
+   "fr": [
+    "yeux",
+    "vision",
+    "œil"
+   ],
+   "en": [
+    "eyes",
+    "vision",
+    "eye"
+   ]
+  }
+ },
+ {
+  "id": "stretch-marks",
+  "title": {
+   "ar": "الخطوط الجلدية",
+   "darija": "الخطوط الجلدية",
+   "fr": "Vergetures",
+   "en": "Stretch marks"
+  },
+  "category": "skin",
+  "cards": [
+   "image-cccbd090.jpg",
+   "image-bfbfc451.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الخطوط الجلدية",
+    "التشققات",
+    "الجلد"
+   ],
+   "darija": [
+    "الخطوط",
+    "التشققات"
+   ],
+   "fr": [
+    "vergetures",
+    "peau"
+   ],
+   "en": [
+    "stretch marks",
+    "skin"
+   ]
+  }
+ },
+ {
+  "id": "acne",
+  "title": {
+   "ar": "علاج حب الشباب",
+   "darija": "علاج حب الشباب",
+   "fr": "Traitement de l'acné",
+   "en": "Acne treatment"
+  },
+  "category": "skin",
+  "cards": [
+   "image-67b699e8.jpg",
+   "image-df50982e.jpg",
+   "image-3dd3cbed.jpg",
+   "image-6c510f8f.jpg",
+   "image-a42977cf.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "حب الشباب",
+    "البثور",
+    "الوجه",
+    "الدهون"
+   ],
+   "darija": [
+    "حب الشباب",
+    "البثور"
+   ],
+   "fr": [
+    "acné",
+    "boutons",
+    "peau"
+   ],
+   "en": [
+    "acne",
+    "pimples",
+    "skin"
+   ]
+  }
+ },
+ {
+  "id": "anemia",
+  "title": {
+   "ar": "علاج فقر الدم",
+   "darija": "علاج فقر الدم",
+   "fr": "Traitement de l'anémie",
+   "en": "Anemia treatment"
+  },
+  "category": "blood",
+  "cards": [
+   "image-6ae28743.jpg",
+   "image-97005ae7.jpg",
+   "image-41de31df.jpg",
+   "image-b61d367f.jpg",
+   "image-0c665eb2.jpg",
+   "image-8b9a6d7c.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "فقر الدم",
+    "الانيميا",
+    "الحديد",
+    "الهيموغلوبين"
+   ],
+   "darija": [
+    "فقر الدم",
+    "الانيميا"
+   ],
+   "fr": [
+    "anémie",
+    "fer",
+    "sang"
+   ],
+   "en": [
+    "anemia",
+    "iron",
+    "blood"
+   ]
+  }
+ },
+ {
+  "id": "cholesterol",
+  "title": {
+   "ar": "علاج الكوليسترول",
+   "darija": "علاج الكوليسترول",
+   "fr": "Traitement du cholestérol",
+   "en": "Cholesterol treatment"
+  },
+  "category": "heart",
+  "cards": [
+   "image-ee0d58fc.jpg",
+   "image-17e8a12a.jpg",
+   "image-2237a299.jpg",
+   "image-bb488ee5.jpg",
+   "image-12360b44.jpg",
+   "image-54b1d385.jpg",
+   "image-1f4a9258.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الكوليسترول",
+    "الدهون",
+    "الشرايين",
+    "القلب"
+   ],
+   "darija": [
+    "الكوليسترول"
+   ],
+   "fr": [
+    "cholestérol",
+    "artères",
+    "cœur"
+   ],
+   "en": [
+    "cholesterol",
+    "arteries",
+    "heart"
+   ]
+  }
+ },
+ {
+  "id": "asthma",
+  "title": {
+   "ar": "علاج الربو",
+   "darija": "علاج الربو",
+   "fr": "Traitement de l'asthme",
+   "en": "Asthma treatment"
+  },
+  "category": "respiratory",
+  "cards": [
+   "image-335d4ec6.jpg",
+   "image-0f0514f8.jpg",
+   "image-35d11398.jpg",
+   "image-8c28fc97.jpg",
+   "image-31b5c388.jpg",
+   "image-142b1872.jpg",
+   "image-6d389d34.jpg",
+   "image-104cc6a5.jpg",
+   "image-6f676ab8.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "الربو",
+    "التنفس",
+    "الرئة",
+    "الكحة"
+   ],
+   "darija": [
+    "الربو",
+    "التنفس"
+   ],
+   "fr": [
+    "asthme",
+    "respiration",
+    "poumons"
+   ],
+   "en": [
+    "asthma",
+    "breathing",
+    "lungs"
+   ]
+  }
+ },
+ {
+  "id": "bedwetting",
+  "title": {
+   "ar": "التبول الاردي",
+   "darija": "التبول الاردي",
+   "fr": "Énurésie",
+   "en": "Bedwetting"
+  },
+  "category": "urinary",
+  "cards": [
+   "image-380981e5.jpg",
+   "image-f80a054c.jpg",
+   "image-31cfd7c8.jpg",
+   "image-62f1a6da.jpg",
+   "image-3923c228.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "التبول الاردي",
+    "التبول اللارادي",
+    "تبول"
+   ],
+   "darija": [
+    "التبول الاردي"
+   ],
+   "fr": [
+    "énurésie",
+    "pipi au lit"
+   ],
+   "en": [
+    "bedwetting",
+    "enuresis"
+   ]
+  }
+ },
+ {
+  "id": "fat-burning",
+  "title": {
+   "ar": "حرق الدهون",
+   "darija": "حرق الدهون",
+   "fr": "Brûle-graisse",
+   "en": "Fat burning"
+  },
+  "category": "weight",
+  "cards": [
+   "image-f9f53e77.jpg",
+   "image-1c43f782.jpg",
+   "image-beb2479f.jpg",
+   "image-12d6b2e4.jpg",
+   "image-2aecb85d.jpg",
+   "image-8af18792.jpg",
+   "image-75ed511b.jpg",
+   "image-8a877b17.jpg"
+  ],
+  "products": [],
+  "keywords": {
+   "ar": [
+    "حرق الدهون",
+    "الدهون",
+    "التخسيس",
+    "الوزن"
+   ],
+   "darija": [
+    "حرق الدهون"
+   ],
+   "fr": [
+    "brûle-graisse",
+    "graisse",
+    "minceur"
+   ],
+   "en": [
+    "fat burning",
+    "fat loss"
+   ]
+  }
  }
 ]
